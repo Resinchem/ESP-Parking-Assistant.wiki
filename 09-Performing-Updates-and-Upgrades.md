@@ -29,7 +29,7 @@ After your have validatted your code and are ready to upload, you can simply ent
 
 You should immediately upload the file from the IDE at this time.  The LED strip will also show an OTA update is occurring by changing all the LEDs to alternating red and green.
 
-![OTAUpdate](https://user-images.githubusercontent.com/55962781/202286635-464c03bc-ad24-41db-a36e-3b06da32eacd.png)
+![OTAUpdate_Cropped](https://user-images.githubusercontent.com/55962781/202853242-3d27ec36-029d-4d1d-89b1-e72b6765daa6.png)
 
 The LEDs will remain this color until the upload completes.  The controller will then reboot and load your new code.  The boot process and LED colors during this process are described in The Boot Process part of the wiki.
 
