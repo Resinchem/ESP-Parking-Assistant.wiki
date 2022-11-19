@@ -22,6 +22,6 @@ Once both the boot and OTA processes are complete, what is displayed next depend
 
 If no vehicle or object is detected in any parking zone, then the system will go into standby/sleep mode after the specified exit time has elapses.
 
-![StandBy1](https://user-images.githubusercontent.com/55962781/202290141-40e2cad8-7f2d-4503-92cd-bee4479c521a.png)
+![StandBy_Cropped](https://user-images.githubusercontent.com/55962781/202853486-6eea8b5e-3031-440b-b9d5-dff407a1aaa0.png)
 
 Standby LEDs will only be shown if enable in setting by specifying a standby brightness of greater than zero.  Otherwise, all pixels will simply be turned off.
