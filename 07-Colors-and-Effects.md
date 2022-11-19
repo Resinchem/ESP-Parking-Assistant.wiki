@@ -60,6 +60,6 @@ While the backup zone does not have an effect you can define, if a vehicle (or o
 
 ### Standby Lights
 
-![StandBy1](https://user-images.githubusercontent.com/55962781/202290141-40e2cad8-7f2d-4503-92cd-bee4479c521a.png)
+![StandBy_Cropped](https://user-images.githubusercontent.com/55962781/202853486-6eea8b5e-3031-440b-b9d5-dff407a1aaa0.png)
 
 While you also can't define an effect, you can specify a color and brightness for the standby lights.  The standby, or sleep, indicators are the outermost pixel on each end of the strip.  When the parking system goes into standby mode (active and/or exit time has expired) all LEDs are turned off except for these two.  Normally you would set this to a very low brighness (e.g. less than 10) to let you know the system is still "on", but in standby mode.  If you wish to disable the standby display and turn off all pixels when the system is not active, set the Standby LED Brightness to 0 in the setings.
