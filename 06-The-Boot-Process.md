@@ -4,7 +4,7 @@ You must have completed the onboarding process and saved at least some initial b
 
 ### Boot Process is Complete
 
-![boot](https://user-images.githubusercontent.com/55962781/202284004-626df408-cbe2-4b2e-a30f-d43f3d09387f.png)
+![boot_Cropped](https://user-images.githubusercontent.com/55962781/202853459-741a9741-7834-4fba-b61c-c9e3600bf452.png)
 
 Once the primary boot process has completed successfully, all LEDs will light up in blue for approximately 2 seconds at specified active LED brightness.  A successful boot means the controller has read and loaded your settings configuration file, connected to Wifi, connected to your MQTT broker (if enabled in settings) and started the web server.
 
