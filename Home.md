@@ -1,5 +1,7 @@
 ## ESP8266 and WS2812b LED Parking Assistant Wiki
 
+![OTAUpdate_Cropped](https://user-images.githubusercontent.com/55962781/202853242-3d27ec36-029d-4d1d-89b1-e72b6765daa6.png)
+
 This wiki covers the installation, configuration and general use of the firmware for the ESP8266 and WS2812b Parking Assistant.  It is designed to be followed from the top down in the order listed at the pages to the right.  
 
 However, if you are just interested in seeing some of the features, I'd recommend looking at the Using the Web Interface to see the various settings and options of the system and the Colors and Effects to see some of the LED display options.
