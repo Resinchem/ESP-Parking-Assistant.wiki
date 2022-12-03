@@ -14,7 +14,7 @@ If you do not see the solid blue lights after 15-30 seconds, try recycling the p
 
 ![OTAUpdate_Cropped](https://user-images.githubusercontent.com/55962781/202853242-3d27ec36-029d-4d1d-89b1-e72b6765daa6.png)
 
-After the boot process completes, the LEDs will turn an alternating red and green for about aother 2 seconds.  This shows that over-the-air (OTA) updates are enabled.  OTA updates are used to apply firmware upgrades, or to do manual updates from an IDE, via WiFi.  This same pattern is shown during any active updates, but during the boot process, they are only lit for a couple of seconds to show that this feature is active and enabled.
+After the boot process completes, the LEDs will turn an alternating red and green for about another 2 seconds.  This shows that over-the-air (OTA) updates are enabled.  OTA updates are used to apply firmware upgrades, or to do manual updates from an IDE, via WiFi.  This same pattern is shown during any active updates, but during the boot process, they are only lit for a couple of seconds to show that this feature is active and enabled.
 
 ### After the boot process
 
