@@ -14,4 +14,4 @@ Written Blog with build details: [A New Parking Assistant using ESP8266 and WS28
 
 As always, check the latest release notes in the release section of this repo for the latest changes.
 
-I welcome questions or comments on the system, but ask that you please use the comment section of either the YouTube video or the written blog article and reserve use of the issues portion of this repo for true bugs or problems.
+I welcome questions or comments on the system, but ask that you please use the comment section of either the YouTube video or the written blog article for questions related to the build and reserve use of the issues portion of this repo for true bugs or problems related to the firmware.
