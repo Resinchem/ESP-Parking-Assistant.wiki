@@ -1,7 +1,7 @@
 ### Firmware Upgrades
 If a new version of the firmware is released with new features and/or bug fixes, you can easily install the new firmware over-the-air (OTA) using the web interface.
 
-First, download the latest .bin file from the Releases page of this repo and save it to your local machine.  Bin files will be named ````ParkingAsst_vx.xx_ESP8266.bin```` where x.xx represents the version or release number.
+First, download the latest .bin file from the [Releases page of this repo](https://github.com/Resinchem/ESP-Parking-Assistant/releases) and save it to your local machine.  Bin files will be named ````ParkingAsst_vx.xx_ESP8266.bin```` where x.xx represents the version or release number.
 
 Go to the main controller web page by entering its IP address in your browser.  At the bottom of the settings page will be a button to peform a Firmware upgrade.  Click this button to launch the firmware upgrade page.
 
@@ -19,11 +19,11 @@ Unless otherwise noted in the firmware release notes, all of your settings and o
 
 The system also permits you to manually load new .ino sketches over-the-air if you want to make changes to the source code and compile your own version via an IDE (like the Arduino IDE).  You will need to assure you have installed the ESP8266 board and all the necessary libraries in your enviroment.  The steps to do this are beyond the scope of this wiki, but all of the libraries used are listed at the top of the .ino sketch in the source code directory.
 
-To perform an OTA upload from the Arduino IDE, first select the proper port.  The parking assistant controller will broadcast an over-the-air port at ````ParkAsstOTA_ipaddress````
+To perform an OTA upload from the Arduino IDE, first select the proper port.  The parking assistant controller will broadcast an over-the-air port at ````ParkAsstOTA at ipaddress```` where ipaddress is the IP address of your controller.
 
 ![OTA_Updates_Small](https://user-images.githubusercontent.com/55962781/202316120-cca30eb6-22ec-4f18-98e7-e696b83b68a1.jpg)
 
-After your have validatted your code and are ready to upload, you can simply enter the IP address of your controller, followed by ````/otaupdate```` to put the controller into OTA update mode, ready to receive the new file.
+After you have validated your code and are ready to upload, you can simply enter the IP address of your controller, followed by ````/otaupdate```` to put the controller into OTA update mode, ready to receive the new file.
 
 ![OTA_Updates_URL](https://user-images.githubusercontent.com/55962781/202316838-d1992062-3889-4b0b-892d-585720cd1de0.jpg)
 
