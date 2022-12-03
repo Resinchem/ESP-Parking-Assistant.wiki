@@ -41,7 +41,7 @@ The parking system will _only_ wake up from standby mode when a vehicle or objec
 
 Then, what's up with the exit time?  The exit time is used to put the system back into standby mode if an object briefly enters a parking zone, but then exits it again.  For example, if all zones are empty and you simply walk across the path of the sensor.  The system will detect an object an object and 'wake up'.  But if that object doesn't remain in the parking zone (returns to no car detected status), the system will return to sleep/standby mode after the exit time has expired.
 
-The system is setup in this manner so that it doesn't wake up until all parking zones have been cleared and an object once again enters a parking zone.  Remember this during testing.  If the system goes into sleep mode, all zones must be cleared before the system will wake up again.  This includes your garage door if you set the wake zone distance too large and your garage door is within that zone.
+The system is setup in this manner so that it doesn't wake up until all parking zones have been cleared and an object once again enters a parking zone.  Remember this during testing.  If the system goes into sleep mode, all zones must be cleared before the system will wake up again.  This includes your garage door if you set the wake zone distance too large and your garage door is within that zone.  The only exception is if you make a change to the settings, which will wake the system so that you can see any changes.  This is described further in the following section Testing and Saving Settings.
 
 For this reason, you may wish to set the active park time to a higher value during initial setup and testing, then shorten it when ready to use the system.
 
