@@ -15,25 +15,35 @@ Use your phone, tablet or laptop to connect to this local AP.  If asked if you w
 
 ### The Settings and Option Screens
 
-![06_Phone_ConfigureScreen1_annotated](https://user-images.githubusercontent.com/55962781/202215386-ac273e09-d7a4-4f8b-9649-7285a1af2aeb.jpg)
+![06_Phone_ConfigureScreen1_annotated](https://user-images.githubusercontent.com/55962781/205647573-efd295f3-892e-4a82-a8c9-3611d85a4587.jpg)
 
 The first step is to join the controller to your wifi network.  You may select the first option (Configure Wifi) which will perform a scan of all wifi networks in the area.  This could take up to 30-60 seconds, so be patient.  If you want to skip the scan and enter your wifi SSID manually, select the second option (Configure Wifi no scan). 
 
-![07_Phone_ConfgureScreen2_annotated](https://user-images.githubusercontent.com/55962781/202215792-db5f0403-5fce-4c04-a0ec-86ef5448fc92.jpg)
+![07_Phone_ConfigureScreen2_annotated](https://user-images.githubusercontent.com/55962781/205647671-5bdd4044-8d21-4992-a0a5-212b3240412f.jpg)
 
 If you selected the scan option, all visible wifi networks will displayed.  Simply tap the desired network.  Otherwise, manually enter your wifi's name (SSID), then enter the wifi password.
 
-Enter an initial number of LEDs for your install.  This can later be changed in the web interface, but you must enter an initial value here.  *Note that the maximum number of LEDs supported by the application is 100, so enter a number equal to or lower than 100.*
+Scroll down and enter a unique device name for this parking assistant installation.
+
+![07_Phone_ConfigureScreen3_annotated](https://user-images.githubusercontent.com/55962781/205648198-e1ec9237-f3d1-4a04-b778-6b4169f72129.jpg)
+
+### Device Names 
+The device name is used for multiple purposes.  Not only does it help you identify a particular system if you have more than one parking assistant installed, it is also used to create the Wifi Hostname, the OTA Hostname and the MQTT Client name (if MQTT is enabled).  For this reason, each device installed on your network should have a unique name.  
+
+The device name cannot be more than 16 characters in length and should only consist of letters and numbers (A-Z, a-z, 0-9).  Do not include spaces or any symbols.  Unexpected results may occur, or the system may not function properly if you do not follow these rules.
+
+If you are upgrading your system from a version prior to v0.41, a default device name of ```parkasst``` will be created.  If you wish to change this name, you must reset your controller from the web interface.
 
 After you have entered all values, tap the save button.  Your values are written to the controller and the following screen will display if successful:
 
-![SETUP-PICTURE04_cropped](https://user-images.githubusercontent.com/55962781/145701362-e5ca9581-3a1a-4703-8520-807c2fe5c251.jpg)
+![07_Phone_ConfigureScreen4_annotated](https://user-images.githubusercontent.com/55962781/205653787-9b49eac0-a43f-4a46-9e2e-6bbad22b9010.jpg)
+
 
 At this point, the controller will reboot and attempt to join your wifi network.  If it fails, it will once again broadcast the hotspot network.  Rejoin this network, carefully check that your wifi network password was entered correctly and try again.
 
-You may need to use your router or other options to find the IP address of the controller once it is on your wifi.  The controller will use a hostname of  ESP_ParkAsst, but this may or may not be recognized by your router.  You can use the MAC address to assist if your captured it during the installation. 
+You may need to use your router or other options to find the IP address of the controller once it is on your wifi.  The controller will use the unique device name you entered as the wifi hostname, but this may or may not be recognized by your router.  You can use the MAC address to assist if you captured it during the installation. 
 
-![08_Router_IPAddress](https://user-images.githubusercontent.com/55962781/202220365-d0016411-3c31-45d8-b09d-69f3086cd398.jpg)
+![08_Router_IPAddress_annotated](https://user-images.githubusercontent.com/55962781/205656002-421ed80c-59f2-4dd5-bf2d-8bf679804d17.jpg)
 
 
-If you need to later join a different wifi network, you can use the IP address to access the web interface and reset the controller and return to the above form. See [Using the Web Interface](https://github.com/Resinchem/ESP-Parking-Assistant/wiki/05-Using-the-Web-Interface) in the wiki.  Because the settings and options are writting into a special configuration file on the ESP8266, you must visit and complete the settings web page at least once to create the configuration file before the parking system will work and show any LEDs.
+If you need to later join a different wifi network or wish to change the device name, you can use the IP address to access the web interface and reset the controller and return to the above form. See [Using the Web Interface](https://github.com/Resinchem/ESP-Parking-Assistant/wiki/05-Using-the-Web-Interface) in the wiki.  Because the settings and options are writting into a special configuration file on the ESP8266, defaults are used to initially create this file and likely won't match your system (e.g. number of LEDs).  You should visit this page and configure your system to match your installation.
