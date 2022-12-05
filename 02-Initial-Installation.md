@@ -6,7 +6,7 @@ Note that these steps only have to be done once for a new controller.  After thi
 * A Wemos D1 Mini with 4 MB of flash.  Other ESP8266-based development boards, such as a NodeMCU should work (as long as they have 4 MB of flash), but this has not been tested.
 * A USB-to-micro USB data cable
 * Flashing software suitable for your computer's operating system
-* A downloaded copy of the latest .bin file from [this repository's releases](https://github.com/Resinchem/ESP-Parking-Assistant/releases) (e.g. ParkingAsst_x.xx_ESP8266.bin)
+* **A downloaded copy of the latest .bin file from [this repository's releases](https://github.com/Resinchem/ESP-Parking-Assistant/releases)** (e.g. ParkingAsst_x.xx_ESP8266.bin)
 
 For flashing, I recommend either:
 [NodeMCU PyFlasher](https://github.com/marcelstoer/nodemcu-pyflasher) (Windows or Mac) or 
