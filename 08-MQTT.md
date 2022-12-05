@@ -4,7 +4,9 @@ MQTT is somewhat limited at this point, but additional features may be added bas
 
 Setup of MQTT is covered in the Using the Web Interface section of the wiki, but if you've used MQTT in other applications, it should be pretty self-explanatory.
 
-![25_MQTT_Small](https://user-images.githubusercontent.com/55962781/202270872-2fb280a7-e177-4b16-9a76-98f0075a4852.jpg)
+![25_MQTT](https://user-images.githubusercontent.com/55962781/205738867-57cc52ae-59ce-43ed-a3f6-6428e37a53ad.jpg)
+
+**Entering a topic**: All messages will be published with a topic prefix of ```stat/``` and the topic value you enter.  The topic you enter must be 16 alphanumeric characters or less.  Do not include spaces or symbols.  Each parking assistant device that you have connected to MQTT must have a unique topic defined or they will overwrite each other's data.
 
 Just remember that any changes to these settings require that you save the settings as new boot defaults and reboot the server, as described on the settings page.
 
@@ -12,9 +14,9 @@ Currently, the application published messages on the following topics:
 
 Topic|Payload|Values/Notes
 -----|-------|------------
-````stat/parkasst/mqtt````|connected|Only published at boot time and shows a successful connection to broker.
-````stat/parkasst/cardetected````| 0 or 1| 0 if no car (or object) detected in any parking zone, 1 otherwise
-````stat/parkassist/parkdistance````| nn.n | Current measurement, in inches, from the TFMini sensor.
+````stat/your_topic/mqtt````|connected|Only published at boot time and shows a successful connection to broker.
+````stat/your_topic/cardetected````| 0 or 1| 0 if no car (or object) detected in any parking zone, 1 otherwise
+````stat/your_topic/parkdistance````| nnnn.n | Current measurement from the TFMini sensor.  In millimeters if you selected millimeters as the unit of measure for distances on the web settings page, inches otherwise.
 
 All messages are published with the retain flag set to true.
 
