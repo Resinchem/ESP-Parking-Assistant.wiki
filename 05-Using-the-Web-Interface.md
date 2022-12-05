@@ -2,7 +2,7 @@ To access the web interface and create or make changes to the settings and optio
 
 ### Current Limitations and Notices
 
-The configuration and option changes are stored in a special configuration file on the ESP8266 and loaded at boot time.  For a brand new controller, this file does not yet exist.  For this reason, you **must** visit the settings and options web page and save your configuration as boot defaults before the system will function and any LEDs will light up.  After the initial save and reboot, you can return and make additional changes or test different settings.
+The configuration and option changes are stored in a special configuration file on the ESP8266 and loaded at boot time.  For a brand new controller, this file does not yet exist and one is created with default values.  For example, the number of LED pixels is set to 30.  If you have more pixels than that, you will notice that initially all your pixels are not lighting up.  For this reason, you **must** visit the settings and options web page, make the changes for your install and save your configuration as boot defaults before the system will function as expectled.  After the initial save and reboot, you can return and make additional changes or test different settings.
 
 Changes or new features may be added in the future.  While I will attempt to keep the wiki updated with the latest changes, you should always check the release notes, which can be found in the releases section of this repository, for the lastest updates.
 
@@ -14,9 +14,9 @@ Changes to the settings via the web interface are valid for the _current running
 
 This is the primary web page for all the settings and options.  To access, simply enter the IP address of the controller (e.g. 192.168.1.123) in a web browser using a device on the same WiFi network.
 
-![20_WebMain_Overview](https://user-images.githubusercontent.com/55962781/202243410-a5a60812-cd29-4580-a720-7e58cc08faba.jpg)
+![20_WebMain_Overview](https://user-images.githubusercontent.com/55962781/205735826-5eda7aa8-4f65-4440-9f0d-5bb51f3cad8a.jpg)
 
-Most of these settings are self-explanatory and described on the page itself, but I will cover each of them here.  Just remember that you can test any settings changes (except MQTT changes) by clicking the 'Update' button without the checking the 'boot defaults' box.
+The device name you specified (or the default if you upgraded) is shown in parentheses at the top of the page.  If you wish to change the device name, you must reset the controller (see below). Most of the settings are self-explanatory and described on the page itself, but I will cover each of them here.  Just remember that you can test any settings changes (except MQTT changes) by clicking the 'Update' button without the checking the 'boot defaults' box.
 
 **Number of LEDs and LED Brightness**
 
@@ -47,11 +47,13 @@ For this reason, you may wish to set the active park time to a higher value duri
 
 **Parking Zone Distances**
 
-![23_WebParkDistances](https://user-images.githubusercontent.com/55962781/202250129-75d2ebf6-12ca-4133-ade1-d050874112cb.jpg)
+![23_WebParkDistances](https://user-images.githubusercontent.com/55962781/205737169-ccf08b74-3afc-4759-9d8d-e56952ce626e.jpg)
 
-If you haven't read the wiki section on understanding the parking zones, it is highly recommended you do so before setting these distances.  The zone distances are a key component of how the system works and setting these incorrectly will likely result in unsatisfactory results in how your system operates.  The application supports a maximum distance of 192" and a minimum of 12" for the zone settings.
+If you haven't read the wiki section on understanding the parking zones, it is highly recommended you do so before setting these distances.  The zone distances are a key component of how the system works and setting these incorrectly will likely result in unsatisfactory results in how your system operates.  The application supports a maximum distance of 192" (4980 mm) and a minimum of 12" (305 mm) for the zone settings.
 
 ![Parking Zones_small](https://user-images.githubusercontent.com/55962781/202267172-0622a4fa-8729-4892-8d1e-717428da5fe8.jpg)
+
+Unit of Measure: Starting with release 0.41, You may select to display and enter your distances in inches or millimeters.  If you wish to change the unit of measure, you must click the 'update' button at the bottom of the page to switch the display and calculations to the new selection.  To make your unit of measure change permanent (after verifying the distances in the new units), check the box to save as new boot defaults and update the settings.  Note that this selection also alters the MQTT value output if you have MQTT enabled.
 
 Wake Distance: The distance from the sensor to the outer edge of the wake zone.  Be sure to set this inside any permanent objects, such as your garage door, so that nothing is detected when a vehicle is not present.
 
@@ -73,13 +75,15 @@ The Effect setting controls how the LEDs behave when the vehicle is in the activ
 
 ### MQTT Settings
 
-![25_MQTT_Small](https://user-images.githubusercontent.com/55962781/202270872-2fb280a7-e177-4b16-9a76-98f0075a4852.jpg)
+![25_MQTT](https://user-images.githubusercontent.com/55962781/205738867-57cc52ae-59ce-43ed-a3f6-6428e37a53ad.jpg)
 
 Use of MQTT is entirely optional and not required.  You **do not** need an MQTT broker for the system to function.  However, if you do have an MQTT broker and wish to use data from the parking assistant in your home automation system, you can enable it in this section.  Just enter your broker's IP address, port, user ID and password.
 
 If you do not have an MQTT broker, or wish to disable MQTT at any point, just enter a Broker IP Address of ````0.0.0.0````.  All other values will be ignored when this is the IP address entered, so they may be set to any values or left blank.  See the important note below about changes to MQTT values however, as the changes will not go into effect until saved as boot defaults.
 
 When enabled, the parking system will send a retained message of 'connected' to the topic ````stat/parkasst/mqtt```` when it successfully connects to your broker.  While other MQTT topics may be added in the future, the parking system currently publishes whether a car is detected or not (i.e. vehicle presence) and the current measured distance from the sensor.
+
+MQTT Topic: The parking assistant will publish updates to the topic ```stat/``` plus whatever value you specify in this field.  However, note that the topic must be no more than 16 characters and can only contain numbers and letters (no spaces or symbols).  Errors may occur or you may not receive MQTT values if you enter an invalid topic.  By default, a topic of ```stat/parkasst``` is assigned.  But if you have more than one parking assistant that uses MQTT, each **must** have a unique topic or they will overwrite each other's data.
 
 Telemetry Period:  The indicates how often, in seconds, the car detection and measured distance are updated and published to the broker.  Due to limitations of the ESP8266, this cannot be set any lower than once per minute (60 seconds).  The maximum allowable telemetry period is 10 minutes (600 seconds).
 
@@ -112,7 +116,7 @@ There are also a few controller commands available on the settings page.
 
 _Note: You can also restart the controller by simply adding /restart to the IP address in your browser._  For example, if your controller's IP address is 192.168.1.123, going to ````192.168.1.123/restart```` in your browser will issue a restart/reboot command to the controller.
 
-**RESET ALL** Only use this option if you wish to clear **ALL** setting, including WiFi.  If you reset the controller, you must complete the onboarding again with your phone or other device, as described in First Time Setup.  You must also reenter all other settings and options on the settings and options web page.  You would normally only do this if you need to update or change the wifi settings for the controller.
+**RESET ALL** Only use this option if you wish to clear **ALL** setting, including WiFi.  You must use this process if you wish to change the parking assistant's device name.  If you reset the controller, you must complete the onboarding again with your phone or other device, as described in First Time Setup.  This will give you the option to supply a new device name. You must also reenter all other settings and options on the settings and options web page.  You would normally only do this if you need to update or change the wifi settings or the device name for the controller.
 
 **Firmware Upgrade** This will take you to another web page where you can update a newer version of the firmware over-the-air (OTA) via the wifi connection.  See the wiki section on Performing Upgrades and Updates for more details.
 
