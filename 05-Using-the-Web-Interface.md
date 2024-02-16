@@ -87,7 +87,7 @@ MQTT Topic: The parking assistant will publish updates to the topic ```stat/``` 
 
 Telemetry Period:  The indicates how often, in seconds, the car detection and measured distance are updated and published to the broker.  Due to limitations of the ESP8266, this cannot be set any lower than once per minute (60 seconds).  The maximum allowable telemetry period is 10 minutes (600 seconds).
 
-See the wiki section on MQTT for more details.
+See the wiki section on [MQTT and Home Assistant](https://github.com/Resinchem/ESP-Parking-Assistant/wiki/08-MQTT-and-Home-Assistant) for more details, including how to use the MQTT discovery feature to automatically add your device and entities to Home Assistant.
 
 **IMPORTANT NOTE** - The MQTT settings are the only ones that require that you check the box and save the settings as boot defaults to take effect.  You cannot just 'test' the MQTT settings by leaving this box unchecked like all the other settings.  This is because the MQTT connection is made at boot time with values stored in the special configuration file.
 
