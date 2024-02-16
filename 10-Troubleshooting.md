@@ -24,9 +24,11 @@ After flashing the firmware (and erasing the flash during that step), but before
 
 - Assure you are relatively close to the controller and nothing is blocking the signal.  The hotspot being broadcast by the ESP8266 is a very weak signal.  You likely are not going to see the hotspot from across your house or if you have the controller in some sort of signal blocking enclosure.  
 
+- The hotspot only broadcasts for a short time.  For security reasons, if no device connects within approximately 6 minutes the hotspot shuts down.  Reset or power cycle the device to start the hotspot broadcast again.
+
 - Assure your phone or other device is staying connected to the hotspot.  Since the hotspot does not offer Internet connectivity, some devices will immediately try switching back to another wifi network.  Android normally prompts you and you must select to stay connected to prevent your phone from switching back to a normal wifi network.  
 
-- Assure you don't have any settings (or temporarily turn them off) that prevents connections to an 'unsecured' network.  This hotspot is only used for the onboarding process and is disabled after you connect to your normal wifi... and it only broedcasts to for a very short range (and has no Internet connectivity), so it is highly unlikely your network will be 'hacked' while onboarding your device.
+- Assure you don't have any settings (or temporarily turn them off) that prevents connections to an 'unsecured' network.  This hotspot is only used for the onboarding process and is disabled after you connect to your normal wifi... and it only broadcasts to for a very short range (and has no Internet connectivity), so it is highly unlikely your network will be 'hacked' while onboarding your device.
 
 - Assure the TFMini is properly connected at this point.  The TFMini uses the serial port and communication with the serial port occurs as part of the startup process.  While this _shouldn't_ prevent the hotspot from starting, it's better to go ahead and connect the TFMini.  It will need to be connected immediately after the onboarding process anyway.
 
