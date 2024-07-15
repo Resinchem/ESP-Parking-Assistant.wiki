@@ -3,10 +3,12 @@
 Note that these steps only have to be done once for a new controller.  After this initial upgrade, all future firmware upgrades can be loaded over-the-air (OTA) via the web interface.
 
 ### Requirements
-* A Wemos D1 Mini with 4 MB of flash.  Other ESP8266-based development boards, such as a NodeMCU should work (as long as they have 4 MB of flash), but this has not been tested.
+* A Wemos D1 Mini* with 4 MB of flash.  Other ESP8266-based development boards, such as a NodeMCU should work (as long as they have 4 MB of flash), but this has not been tested.
 * A USB-to-micro USB data cable
 * Flashing software suitable for your computer's operating system
 * **A downloaded copy of the latest .bin file from [this repository's releases](https://github.com/Resinchem/ESP-Parking-Assistant/releases)** (e.g. ParkingAsst_x.xx_ESP8266.bin)
+
+**&ast;Note:  It has been confirmed that the current firmware does not work properly with the newer D1-Mini v4 (with USB-C).  Work on a fix is in progress, but until new firmware is released to address the issue, you must use the older D1-Mini v3 (with microUSB).**
 
 For flashing, I recommend either:
 [NodeMCU PyFlasher](https://github.com/marcelstoer/nodemcu-pyflasher) (Windows or Mac) or 
