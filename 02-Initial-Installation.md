@@ -10,7 +10,7 @@ Note that these steps only have to be done once for a new controller.  After thi
 
 **&ast;Note:  It has been confirmed that the current firmware does not work properly with the newer D1-Mini v4 (with USB-C).  Work on a fix is in progress, but until new firmware is released to address the issue, you must use the older D1-Mini v3 (with microUSB).**
 
-For flashing, I recommend either:
+For flashing, I recommend either 
 [NodeMCU PyFlasher](https://github.com/marcelstoer/nodemcu-pyflasher) (Windows or Mac) or 
 [ESPHome Flasher](https://github.com/esphome/esphome-flasher) (Windows, Mac, Linux)
 
