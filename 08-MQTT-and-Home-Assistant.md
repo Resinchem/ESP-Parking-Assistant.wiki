@@ -17,6 +17,7 @@ Topic|Payload|Values/Notes
 ````stat/your_topic/mqtt````|connected|Only published at boot time and shows a successful connection to broker.
 ````stat/your_topic/cardetected````| 0 or 1| 0 if no car (or object) detected in any parking zone, 1 otherwise
 ````stat/your_topic/parkdistance````| nnnn.n | Current measurement from the TFMini sensor.  In millimeters if you selected millimeters as the unit of measure for distances on the web settings page, inches otherwise (see following note).
+```stat/your_topic/sidedistance```| nnn.n | Only published for ESP32 with active side sensor. Distance measured by side sensor.  Will always be 0 if no car present.
 ```stat/your_topic/ipaddress```|IP Address| (v0.45 and later) The current IP address of the parking assistant.  This topic is updated at boot time, so any IP address changes will require a reboot of the controller before the topic is updated.
 ```stat/your_topic/macaddress```|MAC Address | (v0.45 and later) The current MAC address of the ESP board used in the parking assistant.
 
@@ -24,9 +25,11 @@ All messages are published with the retain flag set to true.
 
 **Note on reported distance**: Starting with version 0.42, an MQTT distance of 200" (or 5080 mm) will be published if an out-of-range measurement is returned from the TFMini.  This is done to distinguish between an error (generally returned with a distance of 60,000+) and a simply out-of-range condition, such as when a car or no object is in range.  If you see an MQTT reported distance value of greater than 50000 published (whether using inches or millimeters), then it means that the TFMini is reporting an error condition instead of an actual measurement.
 
-As of the current version, there are no MQTT commands to topics that can be issued to control the parking assistant.  I haven't come up with a good use case for this (yet).  All settings must be entered via the web interface to be saved to the configuration file upon a reboot, so MQTT commands to update any settings would be practically meaningless.  I suppose there may be a desire to use MQTT to turn the LEDs on/off and I may consider implementing that in some future release.  But the current code is close to maxing out what the ESP8266 can handle, so any significant increase in features will likely also involve a port to ESP32.
+For the VL53L0X side sensor (if used), a maximum range of 48" (1220 mm) is enforced.  If the VL53L0X returns a value greater than this, it is considered out-of-range and a value of 48.0 (or 1220.2) will be returned as the MQTT side distance value.
 
-This is also why the telemetry period (how often the controller updates the MQTT values) has a minimum value of 60 seconds.  
+As of the current version, there are no MQTT commands to topics that can be issued to control the parking assistant.  I haven't come up with a good use case for this (yet).  All settings must be entered via the web interface to be saved to the configuration file upon a reboot, so MQTT commands to update any settings would be practically meaningless.  I suppose there may be a desire to use MQTT to turn the LEDs on/off and I may consider implementing that in some future release.  But the current code is close to maxing out what the ESP8266 can handle, so any significant increase in features will likely also require the ESP32 version.
+
+**Note on Telemetry Period**: The system will automatically publish updated MQTT values any time the car presence state changes... in otherwords, any time a car leaves or enters the parking zones.  In addition, MQTT values will be updated whenever the system goes from active to sleep mode.  For other idle periods or when the system is in standby, MQTT values will be occasionally updated based on the entered telemetry period entered. This simply prevents the system from flooding the broker with a bunch of values that really haven't changed.  Valid values are 60-600 seconds.  
 
 ### Home Assistant MQTT Discovery (v0.45 and later)
 
@@ -34,6 +37,7 @@ Beginning with release 0.45, Home Assistant MQTT Discovery is now available.  It
 
 ![HA_Device_Page_Blurred_Small](https://github.com/Resinchem/ESP-Parking-Assistant/assets/55962781/29c7ddc9-b18c-47be-87b5-9f9e24254a73)
 
+_The ESP32 version will also include a Side Distance sensor if installed and configured>_
 
 **Requirements**
 
