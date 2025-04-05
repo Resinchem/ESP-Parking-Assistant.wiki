@@ -69,7 +69,7 @@ Again, see the wiki section on Understanding the Parking Zones for more informat
 
 ### Sensor Settings
 
-![Image](https://github.com/user-attachments/assets/1e9dfed0-40c8-4cff-b9de-403b7ac0d292)
+![Image](https://github.com/user-attachments/assets/fe8fe6ae-2ced-4409-890a-6a18ce6f185a)
 
 These settings are used to setup and adjust the system's sensor(s).  
 
