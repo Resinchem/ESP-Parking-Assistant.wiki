@@ -19,7 +19,7 @@ For flashing, I recommend either
 or 
 [NodeMCU PyFlasher](https://github.com/marcelstoer/nodemcu-pyflasher) (Windows or Mac) 
 
-Neither of the above require installation.  Just go to the releases, download the executable file for your operating system and launch.
+Neither of the above require installation.  Just go to the releases, download the executable file for your operating system and launch.  If you have issues with flashing using a different utility (many folks have reported better luck with [ESPHome Flasher](https://github.com/esphome/esphome-flasher) for this particular project.
 
 ### Installation Steps
 
