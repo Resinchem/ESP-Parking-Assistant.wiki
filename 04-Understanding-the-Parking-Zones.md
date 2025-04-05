@@ -80,7 +80,7 @@ Vertically, the side sensor should be located at a height of approximately the m
 
 ### Additional Notes on the Side Sensor
 
-To mimimize cost, a VL53L0X ToF (~$3) is used as the side sensor instead of the much more expensive TF-Mini (~$45).  As covered in the original video and blog, the VL53L0X offers a much more stable signal/better precision over something like the HC-SR04 ultrasonic sensor.
+To mimimize cost, a VL53L0X ToF (around $3) is used as the side sensor instead of the much more expensive TF-Mini (around $45).  As covered in the original video and blog, the VL53L0X offers a much more stable signal/better precision over something like the HC-SR04 ultrasonic sensor.
 
 _If you wish to use a different sensor, then the source code will need to be modified and compiled into new firmware.  This is an exercise left to the reader!_  This repo will only maintain the code for a VL53L0X ToF side sensor.
 
