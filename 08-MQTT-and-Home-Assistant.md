@@ -129,4 +129,4 @@ If the problem still cannot be resolved, you can still integrate the Parking Ass
 
 ### Manually Creating Home Assistant Entities
 
-If you are running a version prior to v0.45 of the Parking Assistant or simply cannot get Discovery to work, you can still manually add the MQTT entities to Home Assistant and integrate your Parking Assistant. The /examples folder of this repository has a few examples of manually setting up MQTT sensors in Home Assistant that you can use on dashboards or in your automations.
+If you are running a version prior to v0.45 of the Parking Assistant or simply cannot get Discovery to work, you can still manually add the MQTT entities to Home Assistant and integrate your Parking Assistant. The [/examples](https://github.com/Resinchem/ESP-Parking-Assistant/tree/main/examples) folder of this repository has a few examples of manually setting up MQTT sensors in Home Assistant that you can use on dashboards or in your automations.
