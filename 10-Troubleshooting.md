@@ -59,6 +59,19 @@ If the LED lights do not respond or light up, first assure you can get to the we
 
 - _Boot LEDs light up but do not repond after that_: If you are seeing the normal boot process LEDs correctly, but the LEDs do not respond afterwords, the problem is almost surely the sensor.  If the sensor is not getting a valid distance reading, then the LEDs will not respond.  If you are using a TFMini-s, then check your wiring and assure you did not reverse the TX/RX lines to the controller.  If you are attempting to use any other sensor, then you will likely never be able to get a response with the firmware as written.  The communication protocol for the TFMini-s and TFMini-Plus are very specific and those are the libraries and protocols used in this firmware.  It **_WILL NOT_** work with an ultrasonic sensor, nor is it likely to work with any other LIDAR or similar sensor.  If you truly want to use a different sensor, then you will need to fork, clone or otherwise copy the source code and modify it for your sensor.  
 
+### Side Sensor (Lateral Guidance) Issues
+
+Lateral guidance is only available for the ESP32 version of the firmware.  If using the ESP9266, then you cannot enable/use lateral guidance.
+
+- _No lateral LEDs light up, regardless of how close/far away an object is from the side sensor_:  First, assure that the sensor is wired properly (as in I2C device, it is not uncommon to get the RX/TX lines reversed).  Assure you have enabled and properly configured the side sensor settings.  In addition to enabling the sensor, you must also have selected the proper side and entered in non-zero values for both the left and right distances.
+
+- _Lateral LEDs light up on one side and remain lit_: Assure that the side sensor isn't seeing some other object within its field-of-view (FOV).  For example, if the sensor is placed near a corner, it may be picking up the distance to the perpendicular wall.  Or if installed too close to the ground, it might be returning the distance to the floor.  Move the sensor and try to maintain a clear FOV for at least 2-3 feet (610-915 mm) in front, above and below the sensor.
+
+- _Lateral LEDs immediately flip from one side to the other_: Verify that you haven't 'reversed' your left/right distances based on side sensor position.
+    - If the sensor is on the left, the left distance should be less than the right distance.
+    - If the sensor is on the right, the right distance should be less than the left distance.
+    - Assure you have enough of a 'dead zone' between the two measurements.  In my testing, a 2"-4" difference in the two measurements generally suffices.
+
 ### My system doesn't respond after an upgrade
 
 Some upgrades have to rewrite the flash to add new features.  In some instances, this is planned, required and mentioned in the release notes.  When this occurs, you must onboard the system to your wifi again and re-enter all your settings.  This was more prevalent in earlier releases and should rarely happen with more current releases.  However, if you find the system is not responding after an upgrade and reboot, use your phone or other mobile device to see if the "ESP_ParkingAsst" hotspot is being broadcast.  If so, this means that your configuration file was overwritten (or corrupted) by the upgrade. Simply onboard your system again, per the wiki section [First Time Setup](https://github.com/Resinchem/ESP-Parking-Assistant/wiki/03-First-Time-Setup).  You will likely also need to re-enter your setup in the web interface.
