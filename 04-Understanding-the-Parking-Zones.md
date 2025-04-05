@@ -90,6 +90,8 @@ Here are a few additional notes:
     - If your vehicle's ideal lateral distance is more than 48" away from the sensor mounting location, you won't be able to use the side sensor option.
     - This is a limitation of the VL53L0X sensor and not the firmware.
 
+- If you have a long cable run (> 10 ft or so), it may be necessary to add some sort of 3.3V signal booster (NOT a standard logic level shifter like you might use with LEDs as these convert the signal from 3.3V <-> 5V).  This is an example, but testing is pending and I have not personally tried it (yet): [SparkFun I2C signal extender](https://amzn.to/4jjWBrZ). 
+
 - You may omit the side sensor completly, or disable it at any time via the settings page.
 
 - **Side sensor is not available when using an ESP8266**
