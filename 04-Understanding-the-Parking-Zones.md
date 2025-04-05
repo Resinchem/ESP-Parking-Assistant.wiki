@@ -41,3 +41,58 @@ As shown in the example above, a car can be parked the exact same distance from 
 And a few final notes about zone distances.  All distances in the web interface are entered in inches, but converted to millimeters for use by the application.  They are then converted back to distances for web display.  Due to limitations of the ESP8266 and floating point math, and due to rounding issues, it is possible that you can enter a decimal value for a distance (e.g 48.4") and when it is redisplayed the distanced displayed may change slightly (e.g. 48.3"), but the internal distance, in mm, doesn't change unless you update and save the actual value in the web interface.
 
 **The maximum distance allowable for any zone is 192" and the minimum is 12".**
+
+## Side Sensor (ESP32 Only)
+
+Beginning with release 0.50 and ESP32 support, a new side sensor can be added for lateral guidance.  This works a bit differently from the front sensor so it is important to understand this differene when setting up and installing the side sensor.
+
+**Only one side sensor is needed, but it may be placed on the right or left side of the vehicle's parking location.**  The diagram below shows both options, but you only need one.
+
+
+![Image](https://github.com/user-attachments/assets/8195e825-3375-4599-b343-62bbbe8e2aa1)
+_Image not to scale_
+
+
+The side sensor is only 'active' when the system is active and a car is within the normal active zone.  As soon as the car enters the parked or wake zones, the side sensor is disabled.
+
+Furthermore, the side sensor will only activate when the vehicle enters the field-of-view (FOV) of the sensor (shown as the green or blue triangle above). So placement of the sensor along a side wall may vary depending on where lateral guidance is most important for your situation.  As a general rule, you want the side sensor detection zone to be somewhere near the final parked zone.  But if your situation is that lateral guidance is more important earlier in the parking process, the sensor can be moved more towards the wake zone.  Some initial experimentation may be needed. 
+
+The left/right distances will be 'opposite' depending upon the sensor situation.  Using the example diagram above and a right side sensor (blue triangle), a right distance of 10" and a left distance of 12" are specified.  If a vehicle moves outside these distanccs, then this will be reflected on the LEDs.
+
+![Image](https://github.com/user-attachments/assets/f2395c4c-9f4d-44f0-a71e-61c5e26812fc)
+
+When the vehicle is too close, then a number of LEDs on that side will rapidly flash (the number of LEDs is dependent on the total number of LEDS - it is approximately 15% of the total count).  In this case, this means the driver should steer away from the rapidly flashing LEDs.
+
+![Image](https://github.com/user-attachments/assets/bf2a66a7-8b74-452d-8e79-dbe2c08c5c51)
+
+Similarly, if the vehicle moves too far away from the side sensor, then the opposite end of the LEDs will light up, indicating the driver should steer _towards_ the sensor... or away from the flashing LEDs.
+
+For a sensor on the opposite, or left side (as shown by the green triangle), the process works exactly the same but the left/right distances are reversed.
+
+In summary:
+- When the sensor is on the **RIGHT**, the right distance should be less than the left distance.  When the measured difference is _less_ than the right distance setting, the right LEDs will flash.  When the distance is _greater_ than the left distance setting, the left LEDs will flash.
+
+- When the sensor is on the **LEFT**, the left distance should be less than the right distance.  When the measured distance is _less_ than the left distance setting, the left LEDs will flash.  When the distance is _greater_ than the right distance setting, the right LEDs will flash.
+
+**Side Sensor Vertical Positioning**
+
+Vertically, the side sensor should be located at a height of approximately the middle of the vehicle's doors, or at least higher than the bottom of the main car body.  Too low and it may end up reporting distance _under_ the car, between the tires.  Too high and might not return a distance until the cabin area of the vehicle enters the sensor's view.  Again, some experimentation may be needed.
+
+### Additional Notes on the Side Sensor
+
+To mimimize cost, a VL53L0X ToF (~$3) is used as the side sensor instead of the much more expensive TF-Mini (~$45).  As covered in the original video and blog, the VL53L0X offers a much more stable signal/better precision over something like the HC-SR04 ultrasonic sensor.
+
+_If you wish to use a different sensor, then the source code will need to be modified and compiled into new firmware.  This is an exercise left to the reader!_  This repo will only maintain the code for a VL53L0X ToF side sensor.
+
+Here are a few additional notes:
+
+- Valid side sensor distances are 2" to 48" (50 - 1220 mm).  
+    - If your vehicle's ideal lateral distance is more than 48" away from the sensor mounting location, you won't be able to use the side sensor option.
+    - This is a limitation of the VL53L0X sensor and not the firmware.
+
+- You may omit the side sensor completly, or disable it at any time via the settings page.
+
+- **Side sensor is not available when using an ESP8266**
+
+See the next section, [Using the Web Interface](https://github.com/Resinchem/ESP-Parking-Assistant/wiki/05-Using-the-Web-Interface) for more info on enabling/disabling or specifying settings for the side sensor.
+
