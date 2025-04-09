@@ -78,6 +78,10 @@ In summary:
 
 Vertically, the side sensor should be located at a height of approximately the middle of the vehicle's doors, or at least higher than the bottom of the main car body.  Too low and it may end up reporting distance _under_ the car, between the tires.  Too high and might not return a distance until the cabin area of the vehicle enters the sensor's view.  Again, some experimentation may be needed.
 
+**Side Sensor Cable/Wire Length**
+
+Cable/wiring runs between the controller and side sensor of up to 10 feet (~3m) should work without issue.  However, for cable/wiring runs longer than this, voltage drop may result in a non-functioning sensor.  I2C boosters can be added to allow cable lengths of up to 100 ft (~30m) to work.  See the [blog article](https://resinchemtech.blogspot.com/2022/11/esp-parking-assistant.html) for info on adding boosters to your install for longer side sensor wiring runs.
+
 ### Additional Notes on the Side Sensor
 
 To mimimize cost, a VL53L0X ToF (around $3) is used as the side sensor instead of the much more expensive TF-Mini (around $45).  As covered in the original video and blog, the VL53L0X offers a much more stable signal/better precision over something like the HC-SR04 ultrasonic sensor.
