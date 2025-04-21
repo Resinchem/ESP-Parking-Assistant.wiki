@@ -13,7 +13,7 @@ Each parking zone, and standby mode, can be set to a different color, selected f
 - Cyan
 - Grey (really a different shade of white)
 
-You can use a color in more than one zone, or each zone (including the standby color) can have its own color.  Just a note that some colors, especially white, will draw more current than others.  If you plan on running a color like white at high brightness levels, assure your power supply can supply the needed current.  In addition, you may need to wire a separate 5V line to the LEDs to avoid running too much current through the controller board.
+You can use a color in more than one zone, or each zone (including the standby color) can have its own color.  Just a note that some colors, especially white, will draw more current than others.  If you plan on running a color like white at high brightness levels, assure your power supply can provide the needed current.  In addition, you may need to wire a separate 5V line to the LEDs to avoid running too much current through the controller board.
 
 See the [blog article](https://resinchemtech.blogspot.com/2022/11/esp-parking-assistant.html) on building the parking assistant for more information on wiring the system, use of power supplies and alternate wiring for large numbers of LEDs or using higher current.
 
