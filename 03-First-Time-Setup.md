@@ -29,7 +29,7 @@ Enter your desired WiFi network name (SSID) and password.  These are **case-sens
 
 The device name is used for multiple purposes.  Not only does it help you identify a particular system if you have more than one parking assistant installed, it is also used to create the Wifi Hostname, the OTA Hostname and the MQTT Client name (if MQTT is enabled).  For this reason, each device installed on your network should have a unique name.  
 
-The device name cannot be more than 16 characters in length and should only consist of letters and numbers (A-Z, a-z, 0-9).  Do not include spaces or any symbols.  Unexpected results may occur, or the system may not function properly if you do not follow these rules.
+The device name cannot be more than 16 characters in length and should only consist of letters and numbers (A-Z, a-z, 0-9) but you may also include an underscore or hyphen.  Do not include spaces or any other symbols.  Unexpected results may occur, or the system may not function properly if you do not follow these rules.
 
 If you are upgrading your system from a version prior to v0.41, a default device name of ```parkasst``` will be created.  If you wish to change this name, you must reset your controller from the web interface.
 
