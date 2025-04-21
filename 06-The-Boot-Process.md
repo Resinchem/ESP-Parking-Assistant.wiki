@@ -20,7 +20,7 @@ After the boot process completes, the LEDs will turn an alternating red and gree
 
 Once both the boot and OTA processes are complete, what is displayed next depends on whether the system detects an vehicle (or other object) in any of the parking zones.  If an object is detected, the LEDs will show whatever color (or color and effect if the object is in the active zone) you have defined for that particular zone.  The system will remain active for the time specified in the 'Park Time' setting.
 
-If no vehicle or object is detected in any parking zone, then the system will go into standby/sleep mode after the specified exit time has elapses.
+If no vehicle or object is detected in any parking zone, then the system will go into standby/sleep mode after the specified exit time has elapsed.
 
 ![StandBy_Cropped](https://user-images.githubusercontent.com/55962781/202853486-6eea8b5e-3031-440b-b9d5-dff407a1aaa0.png)
 
