@@ -70,7 +70,7 @@ Lateral guidance is only available for the ESP32 version of the firmware.  If us
 - _Lateral LEDs immediately flip from one side to the other_: Verify that you haven't 'reversed' your left/right distances based on side sensor position.
     - If the sensor is on the left, the left distance should be less than the right distance.
     - If the sensor is on the right, the right distance should be less than the left distance.
-    - If your LED strip is wired on the right-hand side, you may need to 'flip' the left and right distances (enter left distance in right distance field and vice versa).
+    - If your LED strip is wired on the right-hand side, you may need to 'flip' the sensor position and the left and right distances (enter left distance in right distance field and vice versa).
     - Assure you have enough of a 'dead zone' between the two measurements.  In my testing, a 2"-4" difference in the two measurements generally suffices.
 
 ### My system doesn't respond after an upgrade
