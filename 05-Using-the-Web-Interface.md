@@ -83,7 +83,7 @@ _Secondary Side Sensor_: This is used to enable/disable the side sensor function
 
 _Side Sensor Position_: Indicate whether the side sensor is installed on the left or right side of the vehicle's parked position.  This is from the driver's perspective when facing forward.  In other words, when pulling forward, the sensor is either on the driver's side (left) or passenger side (right).
 
-_Left/Right Distance_: The distances will vary based on whether the sensor is on the left or right.  See the discussion of the side sensor zone on the [Understanding the Parking Zones](https://github.com/Resinchem/ESP-Parking-Assistant/wiki/04-Understanding-the-Parking-Zones) wiki page to understand how to properly set these values for your situation.  Due to sensor limitations, side sensor distances must be between 2"-48" (50-1220 mm).
+_Left/Right Distance_: The distances will vary based on whether the sensor is on the left or right and whether the LED strip is wired on the left or right.  See the discussion of the side sensor zone on the [Understanding the Parking Zones](https://github.com/Resinchem/ESP-Parking-Assistant/wiki/04-Understanding-the-Parking-Zones) wiki page to understand how to properly set these values for your situation.  Due to sensor limitations, side sensor distances must be between 2"-48" (50-1220 mm).
 
 The Side Sensor indicators share the same LED color as the Backup Color of the primary sensor.  For lateral guidance functionality, the side sensor must be enabled, a sensor position selected and both distances must be non-zero.
 
