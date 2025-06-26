@@ -80,7 +80,7 @@ When discussing distances for the side sensor, left/right is currently relative 
 
 ![Image](https://github.com/user-attachments/assets/2f688538-1598-4893-88fe-2a167e783e76)
 
-The left/right distance settings assume the first LED/wiring is on the left-hand side of the LED strip.  If your installation has the wiring on the right-hand side of the LED strip, then you'll need to 'reverse' your distance settings in the web interface... e.g. enter the left distance in the right distance field and vice versa.  I hope to fix this in a later release.
+The left/right distance settings assume the first LED/wiring is on the left-hand side of the LED strip.  If your installation has the wiring on the right-hand side of the LED strip, then you'll need to 'flip' the sensor position (set to right even if actually installed on the left) and 'reverse' your distance settings in the web interface... e.g. enter the left distance in the right distance field and vice versa.  I hope to fix this in a later release.
 
 **Side Sensor Vertical Positioning**
 
