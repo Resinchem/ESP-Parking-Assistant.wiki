@@ -44,7 +44,7 @@ And a few final notes about zone distances.  All distances in the web interface 
 
 ## Side Sensor (ESP32 Only)
 
-Beginning with release 0.50 and ESP32 support, a new side sensor can be added for lateral guidance.  This works a bit differently from the front sensor so it is important to understand this differene when setting up and installing the side sensor.
+Beginning with release 0.50 and ESP32 support, a new side sensor can be added for lateral guidance.  This works a bit differently from the front sensor so it is important to understand this difference when setting up and installing the side sensor.
 
 **Only one side sensor is needed, but it may be placed on the right or left side of the vehicle's parking location.**  The diagram below shows both options, but you only need one.
 
@@ -73,6 +73,14 @@ In summary:
 - When the sensor is on the **RIGHT**, the right distance should be less than the left distance.  When the measured difference is _less_ than the right distance setting, the right LEDs will flash.  When the distance is _greater_ than the left distance setting, the left LEDs will flash.
 
 - When the sensor is on the **LEFT**, the left distance should be less than the right distance.  When the measured distance is _less_ than the left distance setting, the left LEDs will flash.  When the distance is _greater_ than the right distance setting, the right LEDs will flash.
+
+**IMPORTANT NOTE ON LEFT/RIGHT SETTINGS**
+
+When discussing distances for the side sensor, left/right is currently relative based on where the first LED is located in your installation.  The default settings assume that the LEDs are wired on the left-hand side of the strip:
+
+![Image](https://github.com/user-attachments/assets/2f688538-1598-4893-88fe-2a167e783e76)
+
+The left/right distance settings assume the first LED/wiring is on the left-hand side of the LED strip.  If your installation has the wiring on the right-hand side of the LED strip, then you'll need to 'reverse' your distance settings in the web interface... e.g. enter the left distance in the right distance field and vice versa.  I hope to fix this in a later release.
 
 **Side Sensor Vertical Positioning**
 
