@@ -4,7 +4,10 @@
 
 This wiki covers the installation, configuration and general use of the firmware for the ESP8266/ESP32 and WS2812b Parking Assistant.  It is designed to be followed from the top down in the order listed at the pages to the right.  
 
-However, if you are just interested in seeing some of the features, I'd recommend looking at the [Using the Web Interface](https://github.com/Resinchem/ESP-Parking-Assistant/wiki/05-Using-the-Web-Interface) to see the various settings and options of the system and the Colors and Effects to see some of the LED display options.
+### ESP8266 Sunsetting (v0.52+)
+**_Important Note_**: Due to the increasing size and complexity of the firmware required for new features, support for the ESP8266 was dropped beginning with release v0.52. If you wish to use an ESP8266, you _must_ use firmware version 0.51 or earlier.  Some pages in this wiki may show features only available in the later versions (v0.52+) which are only available on the ESP32, which should be used for all new builds.
+
+If you are just interested in seeing some of the features, I'd recommend looking at the [Using the Web Interface](https://github.com/Resinchem/ESP-Parking-Assistant/wiki/05-Using-the-Web-Interface) to see the various settings and options of the system and the Colors and Effects to see some of the LED display options.
 
 This wiki **does not** include any of the physical build details, parts or wiring of the system.  To see highlights of both the build and use of the system, you can refer to the following YouTube video.  For more details, including parts list, wiring diagrams and a step-by-step build process, refer to the written blog article.
 
