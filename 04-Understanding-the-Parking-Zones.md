@@ -78,9 +78,13 @@ In summary:
 
 When discussing distances for the side sensor, left/right is currently relative based on where the first LED is located in your installation.  The default settings assume that the LEDs are wired on the left-hand side of the strip:
 
-![Image](https://github.com/user-attachments/assets/2f688538-1598-4893-88fe-2a167e783e76)
+![Image](https://github.com/user-attachments/assets/f3f6acc7-8e1c-4964-8981-186d7b346e17)
 
-The left/right distance settings assume the first LED/wiring is on the left-hand side of the LED strip.  If your installation has the wiring on the right-hand side of the LED strip, then you'll need to 'flip' the sensor position (set to right even if actually installed on the left) and 'reverse' your distance settings in the web interface... e.g. enter the left distance in the right distance field and vice versa.  I hope to fix this in a later release.
+The left/right distance settings assume the first LED/wiring is on the left-hand side of the LED strip.  If your installation has the wiring on the right-hand side of the LED strip, then you'll need to 'flip' the default LED wiring position via the main settings:
+
+![Image](https://github.com/user-attachments/assets/dadb9ec3-d53b-4777-a100-e72f9678b26b)
+
+Assure this setting matches your actual wiring.  If you've installed the strip vertically, then select "left" for bottom wiring and "right" for top wiring.  Currently this setting is only used for side sensing but may be used for additional features in later releases.
 
 **Side Sensor Vertical Positioning**
 
@@ -102,7 +106,7 @@ Here are a few additional notes:
     - If your vehicle's ideal lateral distance is more than 48" away from the sensor mounting location, you won't be able to use the side sensor option.
     - This is a limitation of the VL53L0X sensor and not the firmware.
 
-- If you have a long cable run (> 10 ft or so), it may be necessary to add some sort of 3.3V signal booster (NOT a standard logic level shifter like you might use with LEDs as these convert the signal from 3.3V <-> 5V).  This is an example, but testing is pending and I have not personally tried it (yet): [SparkFun I2C signal extender](https://amzn.to/4jjWBrZ). 
+- If you have a long cable run (> 10 ft or so), it may be necessary to add some sort of 3.3V signal booster (NOT a standard logic level shifter like you might use with LEDs as these convert the signal from 3.3V <-> 5V).  This is an example that I have implemented successfully: [SparkFun I2C signal extender](https://amzn.to/4jjWBrZ). 
 
 - You may omit the side sensor completly, or disable it at any time via the settings page.
 
