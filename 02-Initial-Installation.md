@@ -3,7 +3,8 @@
 Note that these steps only have to be done once for a new controller.  After this initial upgrade, all future firmware upgrades can be loaded over-the-air (OTA) via the web interface.
 
 ### Requirements
-* An ESP8266 or ESP32 development board with at least 4 MB of flash.  The ESP8266 Wemos D1 Mini or the ESP32 Mini are recommended and have been the most extensively tested. See the notes below on other boards.
+_Support for the ESP8266 ended with release v0.51.  Beginning with v0.52, only the ESP32 is supported._
+* An ESP8266 (v0.51 or earlier) or ESP32 development board (v0.52+) with at least 4 MB of flash.  The ESP8266 Wemos D1 Mini or the ESP32 Mini are recommended and have been the most extensively tested. See the notes below on other boards.
 * A USB-to-micro USB data cable.
 * Flashing software suitable for your computer's operating system.
 * **A downloaded copy of the latest .bin file from [this repository's releases](https://github.com/Resinchem/ESP-Parking-Assistant/releases)** for your board type (e.g. ParkingAsst_ESP8266_vx.xx.bin or ParkingAsst_ESP32_vx.xx.bin).
@@ -12,7 +13,7 @@ Note that these steps only have to be done once for a new controller.  After thi
 
 The firmware was compiled using the generic ESP8266 and the ESP32 Dev modules. Most common ESP8266 or ESP32 development boards, such as a NodeMCU _should_ work but have not been tested.  ESP32 variants, such as the 'S-series' or 'C-series', have not been tested, but recompilation with a different board type and/or code changes may be required.  This is left to the reader if support for other boards is needed.
 
-&ast;_Note:  It has been confirmed that the current firmware does not work properly with the newer D1-Mini v4 (with USB-C).  Work on a fix is in progress, but until new firmware is released to address the issue, you must use the older D1-Mini v3 (with microUSB)._
+&ast;_Note:  It has been confirmed that the ESP8266 firmware versions do not work properly with the newer D1-Mini v4 (with USB-C).  Work on a fix is in under investigation, but until a fix is released to address the issue, you must use the older D1-Mini v3 (with microUSB)._
 
 For flashing, I recommend either 
 [ESPHome Flasher](https://github.com/esphome/esphome-flasher) (Windows, Mac, Linux)
@@ -31,7 +32,7 @@ At the top of the window, drop down the box to see if any COM ports are listed. 
 
 ![INSTALL-PICTURE01](https://user-images.githubusercontent.com/55962781/145665415-f7862ca2-b0c9-4626-91dc-0ba07d20ca00.jpg)
 
-Now use the USB-to-micro USB cable to connect the ESP8266 board to your computer.  Click the refresh/reload button next to the COM port in the flashing software and drop down the list again.  A new COM port should have appeared.  If so, select it.  If not, try unplugging and plugging in the USB cable again.  If a COM port still does not appear, you may need to install a USB-to-TTL driver on your machine.
+Now use the USB-to-micro USB cable to connect the ESP8266/ESP32 board to your computer.  Click the refresh/reload button next to the COM port in the flashing software and drop down the list again.  A new COM port should have appeared.  If so, select it.  If not, try unplugging and plugging in the USB cable again.  If a COM port still does not appear, you may need to install a USB-to-TTL driver on your machine.
 
 If you are not sure which COM port to select, you can also check Windows Device Manager (or your OS equivalent).  Look for the COM port that is shown as ```USB-SERIAL CH340```. This is the ESP8266 and the COM port you want to select (some boards may use ```CP210x``` instead of the CH340 for USB-to-Serial).
 
