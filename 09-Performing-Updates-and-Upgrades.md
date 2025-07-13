@@ -25,7 +25,7 @@ To perform an OTA upload from the Arduino IDE, first select the proper port.  Th
 
 After you have validated your code and are ready to upload, use the command button on the main web page to put the controller into OTA mode:
 
-![Image](https://github.com/user-attachments/assets/bbe8bdf0-ba04-42f3-9fae-f12fffbc29be)
+![Image](https://github.com/user-attachments/assets/2250b354-7ce6-497c-ac3e-1da9017f99c6)
 
 _Alternatively, you can simply enter the IP address of your controller, followed by ````/otaupdate```` to put the controller into OTA update mode, ready to receive the new file._
 
