@@ -58,6 +58,13 @@ This really isn't an effect, but will simply turn the entire LED strip on in the
 ### Backup Zone
 While the backup zone does not have an effect you can define, if a vehicle (or other object) enters the backup zone, the lights will rapidly flash (about 2.5 times per second) in the color you specify in the settings.  The lights will continue to flash until the object leaves the backup zone or the active park time expires.
 
+### Lateral Guidance
+If a side sensor is installed and enabled, approximately 15% of the total LED count will be used to flash the LEDs on the left or right when the vehicle strays outside the lateral guidance distance.  For example, if you have a total of 35 LEDs, then 5 LEDs will flash on either end to indicate a correction is required when parking.
+
+![Image](https://github.com/user-attachments/assets/bf2a66a7-8b74-452d-8e79-dbe2c08c5c51)
+
+Note that the lateral guidance LEDs share the same color as the 'Backup Zone' color and will flash rapidly when activated.  See the sections on [Understanding the Parking Zones](https://github.com/Resinchem/ESP-Parking-Assistant/wiki/04-Understanding-the-Parking-Zones) and [Using the Web Inteface](https://github.com/Resinchem/ESP-Parking-Assistant/wiki/05-Using-the-Web-Interface) for more info on configuring lateral guidance.
+
 ### Standby Lights
 
 ![StandBy_Cropped](https://user-images.githubusercontent.com/55962781/202853486-6eea8b5e-3031-440b-b9d5-dff407a1aaa0.png)
