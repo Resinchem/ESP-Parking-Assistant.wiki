@@ -22,6 +22,9 @@ or
 
 Neither of the above require installation.  Just go to the releases, download the executable file for your operating system and launch.  If you have issues with flashing using a particular option, try a different utility (many folks have reported better luck with [ESPHome Flasher](https://github.com/esphome/esphome-flasher) for this particular project).
 
+_** You CANNOT use [newer the web-based ESPHome flasher](https://web.esphome.io/) as this online utility prepares a board for an ESPHome configuration and will not work with the Arduino sketch.  This is NOT the same as the ESPHome flasher desktop  utility.  Please use one of the two desktop utilities for the best results._
+
+
 ### Installation Steps
 
 **If you have already built your parking assistant, assure that you remove any external 5V power source from your controller before proceeding.  NEVER connct a controller to both external power and USB at the same time.  Doing so may destroy your controller and could also damage your PC!**
