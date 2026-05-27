@@ -11,9 +11,17 @@ If you are just interested in seeing some of the features, I'd recommend looking
 
 This wiki **does not** include any of the physical build details, parts or wiring of the system.  To see highlights of both the build and use of the system, you can refer to the following YouTube video.  For more details, including parts list, wiring diagrams and a step-by-step build process, refer to the written blog article.
 
-YouTube: [A New Parking Assistant using ESP8266 and WS2812b LEDs](https://youtu.be/HqqlY4_3kQ8)
+YouTube (original build): 
 
-Updated Video*: [Parking Assistant Update - ESP32 & Lateral Guidance](https://youtu.be/Eps6QCgKzaM )
+<img width="400" height="225" alt="Image" src="https://github.com/user-attachments/assets/f2ab4d04-5ca0-497a-b167-3e2b9e754e6e" />
+
+[A New Parking Assistant using ESP8266 and WS2812b LEDs](https://youtu.be/HqqlY4_3kQ8)
+
+Updated Video*: 
+
+<img width="400" height="225" alt="Image" src="https://github.com/user-attachments/assets/a166f596-bfcc-403d-a03d-d33a84d8622e" />
+
+[Parking Assistant Update - ESP32 & Lateral Guidance](https://youtu.be/Eps6QCgKzaM )
 
 _*The update video only covers some of the new features introduced in Release v0.50, specifically support for the ESP32 and adding a secondary lateral guidance sensor. Watch the origial video first, then the update video if you are unfamiliar with the system._
 
