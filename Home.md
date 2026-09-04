@@ -1,4 +1,18 @@
-## ESP8266/ESP32 and WS2812b LED Parking Assistant Wiki
+## ESP Parking Assistant Wiki
+
+![Version](https://img.shields.io/badge/firmware-v0.60+-brightgreen)
+### For version 0.60+, please see the [New Firmware Documentation Site]( https://resinchem.github.io/ESP-Parking-Assistant/) 
+
+
+---
+
+<br>
+
+![Version](https://img.shields.io/badge/firmware-v0.5x-blue)
+
+> [!IMPORTANT]
+> The information in this wiki is only applicable to firmware versions 0.52 and earlier! Use the link above for versions 0.60 and later. At some point, this legacy Wiki information will be removed
+### Legacy Documentation for versions 0.52 and Earlier ONLY!
 
 ![OTAUpdate_Cropped](https://user-images.githubusercontent.com/55962781/202853242-3d27ec36-029d-4d1d-89b1-e72b6765daa6.png)
 
